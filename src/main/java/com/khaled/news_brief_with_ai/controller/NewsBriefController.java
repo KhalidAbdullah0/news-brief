@@ -1,9 +1,9 @@
 package com.khaled.news_brief_with_ai.controller;
 
 import com.khaled.news_brief_with_ai.dto.NewsSummaryResponse;
-import com.khaled.news_brief_with_ai.service.NewsBriefService;
 import lombok.AllArgsConstructor;
 import org.springframework.http.MediaType;
+import com.khaled.news_brief_with_ai.service.NewsBriefService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

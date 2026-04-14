@@ -1,11 +1,28 @@
 package com.khaled.news_brief_with_ai.service;
 
+import org.springframework.stereotype.Service;
+
+import com.khaled.news_brief_with_ai.client.NewsApiClient;
+import com.khaled.news_brief_with_ai.dto.NewsApiResponse;
+import com.khaled.news_brief_with_ai.dto.NewsSummaryResponse;
+
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;@Service
+
+@Service
 @Slf4j
-@AllArgsConstructo  class NewsBriefService {private fina ewsApiResponse newsApiResponse;
+@AllArgsConstructor
+public class NewsBriefService {
+
+  private final NewsApiClient newsApiClient;
 
   public NewsSummaryResponse generateGeneralNewsBrief() {
-      final NewsApiResopnse newsApiResponse = newsApiClient.getTopHeadlines();
+    final NewsApiResponse newsApiResponse = newsApiClient.getTopHeadlines();
+    log.info("Requesting summary for {} articles", newsApiResponse.getArticles().size());
+
+    return NewsSummaryResponse.builder()
+        .createdAt(java.time.LocalDateTime.now())
+        .summary("This is a placeholder summary")
+        .build();
   }
 }
