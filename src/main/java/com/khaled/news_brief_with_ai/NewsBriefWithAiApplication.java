@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class NewsBriefWithAiApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(NewsBriefWithAiApplication.class, args);
-	}
+  public static void main(String[] args) {
+    SpringApplication.run(NewsBriefWithAiApplication.class, args);
+  }
 
 }

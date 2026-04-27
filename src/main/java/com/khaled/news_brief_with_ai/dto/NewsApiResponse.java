@@ -13,7 +13,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class NewsApiResponse {
 
-  private int totalResult;
+  private Integer totalResult;
   private List<Article> articles;
 
 }
