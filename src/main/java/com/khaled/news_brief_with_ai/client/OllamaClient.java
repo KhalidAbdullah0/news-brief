@@ -13,7 +13,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
-import javax.smartcardio.CardTerminal;
 import java.util.List;
 
 @Service
@@ -26,10 +25,10 @@ public class OllamaClient {
     @Value("${ollama.mistral.model}")
     private String aiModel;
 
-    public OllamaResponse generateSummary(final List<Article> articles) {
+    public OllamaResponse generateSummary(final List<Article> articles, final boolean isRender) {
         final RestTemplate restTemplate = new RestTemplate();
 
-        final String prompt = getPrompt(articles);
+        final String prompt = getPrompt(articles, isRender);
 
         final OllamaRequest requestPayload = OllamaRequest.builder()
                 .model(aiModel)
@@ -53,15 +52,22 @@ public class OllamaClient {
         return entity;
     }
 
-    private String getPrompt(List<Article> articles) {
+    private String getPrompt(List<Article> articles, final boolean isRender) {
         final StringBuilder promptBuilder = new StringBuilder();
 
+        if(isRender) {
+            promptBuilder.append("You are an expert HTML generator. " +
+                    "Summarize the following news articles and return only the full HTML code for a complete webpage. " +
+                    "Make the page look clean and readable using inline CSS or basic embedded styles. " +
+                    "Do not include any explanations, introductions, or markdown formatting - " +
+                    "only raw HTML code that ca nbe copied and run in a browser. Do not add markdown such as '''html \n\n");
+        } else {
 
-        promptBuilder.append("You are a news summarizer. " +
-                "Summarize the top global news stories from today in a concise and informative way. " +
-                "Focus on major events, political developments, economic updates, and major technology or " +
-                "science breakthroughs, Keep the summary clear, objective , and easy to read, like a daily news brief.");
-
+            promptBuilder.append("You are a news summarizer. " +
+                    "Summarize the top global news stories from today in a concise and informative way. " +
+                    "Focus on major events, political developments, economic updates, and major technology or " +
+                    "science breakthroughs, Keep the summary clear, objective , and easy to read, like a daily news brief.");
+        }
         for(Article article : articles) {
             promptBuilder
                     .append("Title: ").append(article.getTitle()).append("\n")
